@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+  <title>Trust Issues</title>
+  <style>
+    :root { --bg:#24123a; --panel:#321b4f; --text:#f3ecff; --mint:#5ef2c2; --coral:#ff6b6b; --amber:#ffc857; }
+    [hidden] { display:none !important; }
+    html { background:#0b0a2a; }
+    body { font:16px/1.5 "Segoe UI",sans-serif; color:var(--text); background:rgba(20,12,45,.82); border-radius:24px; max-width:660px; margin:auto; padding:24px; }
+    h1 { font:700 64px/1 Bahnschrift,"Trebuchet MS",sans-serif; margin:24px 0; position:relative; animation:doubt 4s infinite; }
+    h1::after { content:""; display:block; height:6px; margin-top:12px; background:var(--mint); border-radius:3px; transform-origin:left; animation:breathe 6s ease-in-out infinite; }
+    h2, h3 { font-family:Bahnschrift,"Trebuchet MS",sans-serif; margin-top:32px; }
+    video { width:100%; aspect-ratio:4/3; background:#000; border:3px solid var(--panel); border-radius:24px; }
+    input[type=password], select { font-size:16px; padding:10px; border-radius:8px; border:2px solid var(--panel); background:var(--text); color:var(--bg); }
+    button { font:600 16px "Segoe UI",sans-serif; margin:6px 4px 6px 0; padding:10px 20px; border:0; border-radius:99px; background:var(--amber); color:var(--bg); cursor:pointer; transition:transform .15s; }
+    button:hover:enabled { transform:translateY(-3px) rotate(-2deg); }
+    button:active:enabled { transform:scale(.94); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--mint); }
+    button:disabled { opacity:.35; cursor:default; }
+    #drops { background:var(--coral); }
+    #holds { background:var(--mint); }
+    meter { width:100%; height:32px; }
+    #dare { font-size:24px; background:var(--panel); border-radius:16px; padding:20px; min-height:36px; }
+    #score { font:700 32px Bahnschrift,sans-serif; color:var(--amber); }
+    #map { padding:0; list-style:none; }
+    #map li { background:var(--panel); border-left:6px solid var(--mint); padding:10px 16px; margin:8px 0; border-radius:8px; animation:arrive .5s ease-out; }
+    @keyframes breathe { 0%,100% { transform:scaleX(.15); } 50% { transform:scaleX(1); } }
+    @keyframes doubt { 0%,90%,100% { transform:none; } 92% { transform:skewX(-8deg); } 95% { transform:skewX(6deg); } }
+    @keyframes arrive { from { transform:translateX(-40px); opacity:0; } }
+    @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+      h1, h2, h3, #score { color:#f0cf6a; text-shadow:0 0 14px rgba(212,175,55,.6); }
+    body, video, #dare { border:2px solid #d4af37; }
+    button { background:linear-gradient(135deg,#fff1b8,#d4af37 55%,#a67c1e); }
+    #drops { background:#ff8a75; }
+    #holds { background:#7ff0cc; }
+      video.private { filter:brightness(0); }
+  </style>
+</head>
+<body>
+  <h1>Trust Issues</h1>
+
+  <p><b>Before the camera starts:</b> video is processed on this computer and this app
+  saves nothing. The Presage SDK automatically sends derived measurements (such as breathing rate) to Presage for AI Insights, which involves Anthropic.
+  This cannot be turned off. Optional SDK telemetry is off. Your key is also checked
+  with Presage. These readings are not medical advice.</p>
+  <label><input type="checkbox" id="consent"> I understand and agree</label><br>
+
+  <input type="password" id="key" placeholder="Paste your Presage API key" size="36"><br>
+  <button id="find">1. Find cameras</button><br>
+  <select id="camera"></select>
+  <button id="start" disabled>2. Start</button>
+  <button id="stop" disabled>Stop</button>
+
+  <p id="status">Waiting.</p>
+  <video id="video" autoplay muted playsinline></video>
+
+  <p hidden>Pulse: <meter id="pm" max="100" value="0"></meter> <span id="pt">no reading</span></p>
+  <p>Breathing: <meter id="bm" max="100" value="0"></meter> <span id="bt">no reading</span></p>
+  <p hidden>HRV: <meter id="hm" max="100" value="0"></meter> <span id="ht">no reading</span></p>
+
+  <h2>Game</h2>
+  <p>Sit still until Breathing shows a percentage. Then take a dare and bet on it.</p>
+  <p id="dare">Press "New dare".</p>
+  <button id="new">New dare</button>
+  <button id="drops" disabled>I bet it drops</button>
+  <button id="holds" disabled>I bet it holds</button>
+  <p id="score">Score: 0 / 0</p>
+  <h3>Trust Map</h3>
+  <ul id="map"></ul>
+
+  <script src="bundle.js"></script>
+</body>
+</html>

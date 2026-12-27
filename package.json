@@ -1,0 +1,17 @@
+{
+  "name": "trust-issues",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "esbuild app.js --bundle --platform=browser --outfile=bundle.js && electron ."
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2"
+  }
+}
